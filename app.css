@@ -375,6 +375,10 @@ html[data-theme="light"] .icon-when-dark { display: none; }
 }
 #loadReport { min-height: 80px; max-height: 28vh; margin-top: 6px; }
 .file-label { color: var(--muted); font-size: 12px; }
+.multi-files-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.multi-file-row { display: flex; align-items: center; gap: 6px; }
+.multi-file-row .multi-file-name { flex: 0 0 130px; width: 130px; padding: 4px 7px; font-size: 12px; }
+.multi-file-row .file-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hidden { display: none !important; }
 .hint, .error { color: var(--muted); padding: 4px 10px; }
 .quota-hint { padding: 6px 0; font-size: 12px; line-height: 1.35; }

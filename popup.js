@@ -10,6 +10,7 @@ import { CodeGenerator } from './modules/code-generator.js';
 import { GraphQLManager } from './modules/graphql.js';
 import { apiClient } from './modules/api-client.js';
 import { hasActiveLicense, isUnpackedInstall, resolveIsPro } from './modules/entitlements.js';
+import { refreshStoredLicense } from './modules/billing.js';
 import {
   applyEnvToHeaders,
   applyEnvVars,
@@ -189,9 +190,17 @@ function applyProUi() {
 
 async function refreshProFromStorage() {
   const stored = await chrome.storage.local.get(['isPro', 'license']);
+  let license = stored.license;
+  if (license?.key) {
+    const next = await refreshStoredLicense(license);
+    if (next && next.status !== license.status) {
+      license = next;
+      await chrome.storage.local.set({ license });
+    }
+  }
   isPro = resolveIsPro({
     unpacked: isUnpackedInstall(),
-    licensed: hasActiveLicense(stored.license),
+    licensed: hasActiveLicense(license),
     storedDev: stored.isPro,
   });
   applyProUi();

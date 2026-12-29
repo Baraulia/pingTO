@@ -357,7 +357,7 @@
     "message": "Выбрать файл"
   },
   "multipartHint": {
-    "message": "multipart: строки key=value или файлы ниже"
+    "message": "multipart: строки key=value или файлы ниже (имя поля можно изменить)"
   },
   "authApiKey": {
     "message": "API Key"
@@ -594,7 +594,7 @@
   "billingStatusProUntil": { "message": "Тариф: Pro до {date}" },
   "billingActivated": { "message": "Pro включён" },
   "billingErr_checkout_not_configured": {
-    "message": "Пропишите URL checkout Lemon Squeezy в modules/billing-config.js и перезагрузите расширение."
+    "message": "Оплата ещё не настроена. Укажите id продукта Dodo Payments в modules/billing-config.js и перезагрузите расширение."
   },
   "billingErr_empty_key": { "message": "Вставьте ключ с чека оплаты." },
   "billingErr_invalid_license": { "message": "Этот лицензионный ключ не подходит." },
@@ -1050,6 +1050,12 @@
   },
   "noFileChosen": {
     "message": "Файл не выбран"
+  },
+  "multipartFieldNamePlaceholder": {
+    "message": "Имя поля"
+  },
+  "removeFileBtn": {
+    "message": "Удалить файл"
   },
   "kvKey": {
     "message": "Ключ"

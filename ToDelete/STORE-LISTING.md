@@ -45,7 +45,7 @@ Local API client in Chrome. REST, cURL, collections, env vars. Pro: GraphQL, Web
 ```
 PingTo is a local API client that lives in Chrome. Open it with a shortcut, send a request, and keep working — no desktop app, no account, no cloud workspace.
 
-Your collections, environments, history, and response bodies stay in chrome.storage on this computer. Card details never enter PingTo: Pro checkout opens Lemon Squeezy, then you paste a license key.
+Your collections, environments, history, and response bodies stay in chrome.storage on this computer. Card details never enter PingTo: Pro checkout opens Dodo Payments, then you paste a license key.
 
 FREE
 • Unlimited tabs and HTTP methods (GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD)
@@ -109,7 +109,7 @@ Same title in the dashboard is fine (`PingTo API Client`). If the locale allows 
 ```
 PingTo — локальный API-клиент в Chrome. Откройте по сочетанию клавиш, отправьте запрос и продолжайте работу: без десктопного приложения, без аккаунта и без облачного воркспейса.
 
-Коллекции, окружения, история и тела ответов хранятся в chrome.storage на этом компьютере. Данные карты в PingTo не попадают: оплата Pro открывается на Lemon Squeezy, затем вы вставляете лицензионный ключ.
+Коллекции, окружения, история и тела ответов хранятся в chrome.storage на этом компьютере. Данные карты в PingTo не попадают: оплата Pro открывается в Dodo Payments, затем вы вставляете лицензионный ключ.
 
 FREE
 • Безлимит вкладок и HTTP-методы (GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD)
@@ -198,9 +198,9 @@ No Data Leaves Your Machine
 
 ## Additional dashboard fields
 
-- **Homepage:** https://github.com/Baraulia/pingTO
-- **Support:** GitHub Issues on the same repo
-- **Privacy policy:** required (`cookies`, `<all_urls>`, `identity`). Use `PRIVACY.md` in this repo (`https://github.com/Baraulia/pingTO/blob/main/PRIVACY.md`): request data stays on the device; license activate/deactivate calls Lemon Squeezy; the load-test agent and its manifest are downloaded from GitHub when the user uses that feature; Pro scripts run in a local sandbox.
+- **Homepage:** https://pingto.tiiny.site/
+- **Support:** sergeybaraulia@gmail.com
+- **Privacy policy:** https://pingto.tiiny.site/privacy.html — request data stays on the device; license activate/deactivate calls Dodo Payments; the load-test agent and its manifest are downloaded from GitHub when you use that feature; Pro scripts run in a local sandbox.
 - **Single purpose:** API client
 
 ---
@@ -213,4 +213,4 @@ Do not upload the git repo. From the repo root (PowerShell if `npm` is blocked: 
 npm run pack
 ```
 
-Produces `pingto-cws.zip` (extension files only). Fill `modules/billing-config.js` `checkoutUrl` before a store build users can pay for.
+Produces `pingto-cws.zip` (extension files only). Checkout URL is already set in `modules/billing-config.js`.

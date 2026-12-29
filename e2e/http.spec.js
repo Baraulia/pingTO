@@ -82,6 +82,7 @@ test.describe('HTTP against testd', () => {
     await sendAndExpectStatus(page, 200);
     const multi = await responseJson(page);
     expect(multi.fields.title).toEqual(['demo']);
+    expect(multi.files.file?.[0]?.filename).toBe('note.txt');
     expect(JSON.stringify(multi.files)).toMatch(/note\.txt/);
 
     await openRequest(page, 'testd-binary');

@@ -357,7 +357,7 @@
     "message": "Choose file"
   },
   "multipartHint": {
-    "message": "multipart: lines key=value, or attach files below"
+    "message": "multipart: lines key=value, or attach files below (field name is editable)"
   },
   "authApiKey": {
     "message": "API Key"
@@ -594,7 +594,7 @@
   "billingStatusProUntil": { "message": "Plan: Pro until {date}" },
   "billingActivated": { "message": "Pro unlocked" },
   "billingErr_checkout_not_configured": {
-    "message": "Add your Lemon Squeezy checkout URL in modules/billing-config.js, then reload the extension."
+    "message": "Checkout is not configured yet. Add the Dodo Payments product id in modules/billing-config.js, then reload the extension."
   },
   "billingErr_empty_key": { "message": "Paste the license key from your receipt." },
   "billingErr_invalid_license": { "message": "This license key is not valid." },
@@ -1050,6 +1050,12 @@
   },
   "noFileChosen": {
     "message": "No file chosen"
+  },
+  "multipartFieldNamePlaceholder": {
+    "message": "Field name"
+  },
+  "removeFileBtn": {
+    "message": "Remove file"
   },
   "kvKey": {
     "message": "Key"

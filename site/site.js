@@ -3,9 +3,8 @@
     // Store buttons stay hidden until this is set to the PingTo listing URL.
     storeUrl: '',
     // Must match BILLING_CONFIG.checkoutUrl in modules/billing-config.js.
-    checkoutUrl: '',
+    checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NprKeIviSqLLRoLVtLJI?quantity=1',
     repoUrl: 'https://github.com/Baraulia/pingTO',
-    supportUrl: 'https://github.com/Baraulia/pingTO/issues',
   };
 
   const SHOTS = {
@@ -32,8 +31,9 @@
     navLoad: 'Нагрузка',
     navPricing: 'Цены',
     navFaq: 'Вопросы',
-    navPrivacy: 'Приватность',
-    navSupport: 'Поддержка',
+    navTerms: 'Условия использования',
+    navPrivacyPolicy: 'Политика конфиденциальности',
+    navRefund: 'Возврат средств',
     ctaInstallShort: 'Установить',
     ctaInstall: 'Установить в Chrome — бесплатно',
     ctaPricing: 'Смотреть цены',
@@ -123,15 +123,16 @@
     pro9: 'Сниппеты кода: JavaScript, Python, PHP, Go',
     pro10: 'Нагрузочные тесты через локальный агент',
     pro11: 'Файл workspace для переноса между компьютерами',
-    priceNote: 'Оплата раз в год в долларах США. Платёж проводит Lemon Squeezy; данные карты не попадают в PingTo. После оплаты вы получаете лицензионный ключ и вставляете его в расширение.',
+    priceNote: 'Оплата раз в год в долларах США; подписка продлевается автоматически, пока вы её не отмените. Платежи проводит Dodo Payments (Merchant of Record); данные карты не попадают в PingTo. После оплаты вы получаете лицензионный ключ и вставляете его в расширение. Полный возврат в течение 14 дней — см. <a href="refund.html">Refund Policy</a> и <a href="terms.html">Terms of Service</a> (на английском).',
     privEyebrow: 'Приватность',
     privTitle: 'Что уходит с вашего компьютера',
     privLead: 'PingTo работает без собственного бэкенда. Ниже — все сетевые обращения, которые расширение делает само.',
     priv1: 'Отправленные запросы, коллекции, окружения и история остаются в <code>chrome.storage.local</code> на этом устройстве.',
-    priv2: 'Активация и деактивация лицензии обращаются к Lemon Squeezy.',
+    priv2: 'При активации и деактивации лицензии ключ отправляется в сервис лицензий платёжного провайдера Dodo Payments.',
     priv3: 'Агент нагрузочного теста и его манифест скачиваются с GitHub только при использовании этой функции.',
     priv4: 'Скрипты Pro выполняются на изолированной sandbox-странице без доступа к API расширения.',
     priv5: 'Нет ни аккаунтов, ни облачного воркспейса.',
+    privMore: 'Подробности — в <a href="privacy.html">Privacy Policy</a> (на английском).',
     faqEyebrow: 'Вопросы',
     faqTitle: 'Частые вопросы',
     q1: 'Нужен ли аккаунт?',
@@ -149,6 +150,7 @@
     ctaBandTitle: 'Откройте PingTo, вставьте URL, нажмите Send',
     ctaBandText: 'Установка бесплатна. Pro — только если понадобится больше.',
     footerTag: 'Локальный API-клиент для Chrome.',
+    footerOperator: 'Владелец — ИП Yauhen Antonau, Грузия.',
     footerLicense: 'Распространяется по лицензии MIT.',
   };
 
@@ -210,7 +212,7 @@
   }
 
   function applyLinks() {
-    const map = { store: CONFIG.storeUrl, repo: CONFIG.repoUrl, support: CONFIG.supportUrl };
+    const map = { store: CONFIG.storeUrl, repo: CONFIG.repoUrl };
     document.querySelectorAll('[data-link]').forEach((el) => {
       const url = map[el.dataset.link];
       if (!isUrl(url)) {

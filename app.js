@@ -111,6 +111,7 @@ import {
   checkoutConfigured,
   deactivateLicense,
   openCheckout,
+  refreshStoredLicense,
 } from './modules/billing.js';
 
 const storage = new StorageManager();
@@ -992,12 +993,46 @@ function toggleAuth() {
 }
 
 function updateFileLabels() {
+  const files = current()?.files || [];
   const multiLabel = $('multiFilesLabel');
   if (multiLabel) {
-    const files = $('multiFiles')?.files;
-    multiLabel.textContent = files?.length
-      ? [...files].map((f) => f.name).join(', ')
-      : I18nManager.t('noFileChosen');
+    multiLabel.textContent = files.length ? '' : I18nManager.t('noFileChosen');
+  }
+  const multiList = $('multiFilesList');
+  if (multiList) {
+    multiList.innerHTML = '';
+    files.forEach((file, index) => {
+      const row = document.createElement('div');
+      row.className = 'multi-file-row';
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.className = 'multi-file-name';
+      nameInput.value = file.name || 'file';
+      const fieldNamePlaceholder = I18nManager.t('multipartFieldNamePlaceholder');
+      nameInput.placeholder = fieldNamePlaceholder;
+      nameInput.title = fieldNamePlaceholder;
+      nameInput.oninput = () => {
+        file.name = nameInput.value;
+      };
+      const fileLabel = document.createElement('span');
+      fileLabel.className = 'file-label';
+      fileLabel.textContent = file.fileName || file.name || '';
+      fileLabel.title = fileLabel.textContent;
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'btn small';
+      removeBtn.textContent = '×';
+      removeBtn.title = I18nManager.t('removeFileBtn');
+      removeBtn.setAttribute('aria-label', removeBtn.title);
+      removeBtn.onclick = () => {
+        const tab = current();
+        if (!tab?.files) return;
+        tab.files.splice(index, 1);
+        updateFileLabels();
+      };
+      row.append(nameInput, fileLabel, removeBtn);
+      multiList.append(row);
+    });
   }
   const binLabel = $('binaryFileLabel');
   if (binLabel) {
@@ -1306,7 +1341,9 @@ async function buildHttpFields() {
     headers['Content-Type'] = headers['Content-Type'] || 'application/x-www-form-urlencoded';
   } else if (tab.bodyType === 'multipart') {
     multipart = parseMultipartFields(body);
-    for (const file of tab.files || []) multipart.push(file);
+    for (const file of tab.files || []) {
+      multipart.push({ ...file, name: String(file.name || '').trim() || 'file' });
+    }
     delete headers['Content-Type'];
     body = null;
   } else if (tab.bodyType === 'binary' && tab.binary) {
@@ -2220,9 +2257,17 @@ async function init() {
   await environmentsManager.load();
   await historyManager.load();
   const proStored = await chrome.storage.local.get(['isPro', 'license', 'collapsed_folder_ids']);
+  let license = proStored.license;
+  if (license?.key) {
+    const next = await refreshStoredLicense(license);
+    if (next && next.status !== license.status) {
+      license = next;
+      await chrome.storage.local.set({ license });
+    }
+  }
   state.isPro = resolveIsPro({
     unpacked: isUnpackedInstall(),
-    licensed: hasActiveLicense(proStored.license),
+    licensed: hasActiveLicense(license),
     storedDev: proStored.isPro,
   });
   state.collapsedFolderIds = new Set((proStored.collapsed_folder_ids || []).map(String));
@@ -2725,9 +2770,10 @@ $('multiFiles').onchange = async (e) => {
   current().files = [];
   for (const file of [...e.target.files]) {
     const encoded = await fileToBase64(file);
-    encoded.name = file.name;
+    encoded.name = 'file';
     current().files.push(encoded);
   }
+  e.target.value = '';
   updateFileLabels();
 };
 $('reqSubtabs').onclick = (e) => {

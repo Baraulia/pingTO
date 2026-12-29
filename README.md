@@ -2,9 +2,9 @@
 
 Local API client for Chrome. Send HTTP from the browser, keep collections on this device, skip a desktop app.
 
-**Install from the [Chrome Web Store](https://chromewebstore.google.com/)** (search **PingTo**). That is the supported way to run PingTo. Pro is a $29/year license (up to 3 devices) via Lemon Squeezy: checkout opens in a tab, then you paste the license key. Card details never enter PingTo.
+**Install from the [Chrome Web Store](https://chromewebstore.google.com/)** (search **PingTo**). That is the supported way to run PingTo. Pro is a $29/year license (up to 3 devices) via Dodo Payments: checkout opens in a tab, then you paste the license key from the receipt email. Card details never enter PingTo.
 
-[Privacy](PRIVACY.md) · [Store listing copy](ToDelete/STORE-LISTING.md)
+[Privacy](https://pingto.tiiny.site/privacy.html) · [Store listing copy](ToDelete/STORE-LISTING.md)
 
 ## Free
 
@@ -33,7 +33,7 @@ Local API client for Chrome. Send HTTP from the browser, keep collections on thi
 - Code snippets (JavaScript, Python, PHP, Go) with the same environment substitution as cURL
 - Load testing via a local agent you download for your OS (not inside the extension). Default listen address is `127.0.0.1:8788`; the agent has no login, so any program on this machine can call it while it is running.
 
-License activate/deactivate calls Lemon Squeezy. The load-test catalog and binaries come from GitHub Releases when you use that tab. Workspace data stays in `chrome.storage.local`.
+License activate, validate, and deactivate call Dodo Payments. A cancelled or refunded subscription stops unlocking Pro the next time PingTo starts. The load-test catalog and binaries come from GitHub Releases when you use that tab. Workspace data stays in `chrome.storage.local`.
 
 ## Shortcuts
 

@@ -237,7 +237,7 @@
             <a class="btn btn-primary btn-block" id="buyPro" aria-disabled="true" data-i18n="ctaBuy">Buy Pro</a>
           </article>
         </div>
-        <p class="pricing-note" data-i18n="priceNote">Billed yearly in USD. Checkout is handled by Lemon Squeezy; card details never reach PingTo. After payment you receive a license key and paste it into the extension.</p>
+        <p class="pricing-note" data-i18n-html="priceNote">Billed yearly in USD; the subscription renews automatically until you cancel. Payments are processed by Dodo Payments, our Merchant of Record; card details never reach PingTo. After payment you receive a license key and paste it into the extension. Full refund within 14 days, see the <a href="refund.html">Refund Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
       </div>
     </section>
 
@@ -247,10 +247,11 @@
           <p class="eyebrow" data-i18n="privEyebrow">Privacy</p>
           <h2 data-i18n="privTitle">What leaves your computer</h2>
           <p class="section-lead" data-i18n="privLead">PingTo is built to work without a backend. These are the only network calls it makes on its own.</p>
+          <p class="privacy-more" data-i18n-html="privMore">Details are in the <a href="privacy.html">Privacy Policy</a>.</p>
         </header>
         <ul class="check-list">
           <li data-i18n-html="priv1">Requests you send, collections, environments and history stay in <code>chrome.storage.local</code> on this device.</li>
-          <li data-i18n="priv2">License activation and deactivation call Lemon Squeezy.</li>
+          <li data-i18n="priv2">License activation and deactivation send the license key to the licensing service of our payment provider, Dodo Payments.</li>
           <li data-i18n="priv3">The load-test agent and its release manifest are downloaded from GitHub only when you use that feature.</li>
           <li data-i18n="priv4">Pro scripts run in an isolated sandbox page without access to extension APIs.</li>
           <li data-i18n="priv5">There is no account system and no cloud workspace.</li>
@@ -316,11 +317,13 @@
       <nav class="footer-links" aria-label="Footer">
         <a href="#features" data-i18n="navFeatures">Features</a>
         <a href="#pricing" data-i18n="navPricing">Pricing</a>
-        <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+        <a href="terms.html" data-i18n="navTerms">Terms of Service</a>
+        <a href="privacy.html" data-i18n="navPrivacyPolicy">Privacy Policy</a>
+        <a href="refund.html" data-i18n="navRefund">Refund Policy</a>
         <a data-link="repo" href="https://github.com/Baraulia/pingTO">GitHub</a>
-        <a data-link="support" href="https://github.com/Baraulia/pingTO/issues" data-i18n="navSupport">Support</a>
+        <a href="mailto:sergeybaraulia@gmail.com" class="notranslate" translate="no">sergeybaraulia@gmail.com</a>
       </nav>
-      <p class="footer-legal">© 2026 PingTo. <span data-i18n="footerLicense">Released under the MIT License.</span></p>
+      <p class="footer-legal">© 2026 PingTo. <span data-i18n="footerOperator">Operated by Individual Entrepreneur Yauhen Antonau, Georgia.</span> <span data-i18n="footerLicense">Released under the MIT License.</span></p>
     </div>
   </footer>
 
